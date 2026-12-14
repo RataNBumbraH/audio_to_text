@@ -15,9 +15,14 @@ load_dotenv()
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-FRONTEND_ORIGINS = os.getenv(
-    "FRONTEND_ORIGINS", "http://localhost:5173,http://localhost:3000"
-).split(",")
+FRONTEND_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "http://localhost:5173,http://localhost:3000,https://audio-to-text-hazel.vercel.app"
+    ).split(",")
+    if origin.strip()
+]
 
 MAX_FILE_MB = 500
 CHUNK_SIZE = 1024 * 1024
